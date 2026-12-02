@@ -21,7 +21,7 @@ object AnalyticsEvents {
     const val REQUEST_FUNCTION_COMPLETED = "Request Function Completed"
     const val REQUEST_FUNCTION_FAILED = "Request Function Failed"
 
-    const val SDK_VERSION = "11.0.0"
+    const val SDK_VERSION = "11.0.3"
 
     const val IDENTITY_TOKEN_STARTED = "Identity Token Started"
     const val IDENTITY_TOKEN_COMPLETED = "Identity Token Completed"
