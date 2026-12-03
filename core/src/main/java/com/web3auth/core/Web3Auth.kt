@@ -120,7 +120,6 @@ class Web3Auth(web3AuthOptions: Web3AuthOptions, context: Context) : WebViewResu
             web3AuthOptions.clientId,
             web3AuthOptions.web3AuthNetwork,
             fndBuildEnv,
-            null,
             0,
             true,
             TorusKeyType.secp256k1,
@@ -979,7 +978,6 @@ class Web3Auth(web3AuthOptions: Web3AuthOptions, context: Context) : WebViewResu
                     aggregateIdToken,
                     null,
                     null,
-                    null,
                     recordId,
                     authConnection
                 )
@@ -994,7 +992,6 @@ class Web3Auth(web3AuthOptions: Web3AuthOptions, context: Context) : WebViewResu
                     torusAuthConnectionId.toString(),
                     verifierParams,
                     loginParams.idToken.toString(),
-                    null,
                     null,
                     null,
                     recordId,

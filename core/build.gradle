@@ -84,8 +84,8 @@ dependencies {
     //analytics library
     implementation "com.segment.analytics.android:analytics:4.11.3"
 
-    // torus-utils v5 depends on MetaMask fetch-node-details 6.0.0 — use same coords to avoid duplicates
-    api 'com.github.MetaMask:torus-utils-java:5.0.0'
+    // torus-utils v6 + MetaMask fetch-node-details 6.0.0
+    api 'com.github.MetaMask:torus-utils-java:6.0.0'
     api 'com.github.MetaMask:fetch-node-details-java:6.0.0'
     implementation 'com.auth0.android:jwtdecode:2.0.2'
 

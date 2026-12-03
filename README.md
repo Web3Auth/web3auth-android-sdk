@@ -16,7 +16,7 @@ Auth v11 uses **citadel** session tokens (`sessionId`, `accessToken`, `refreshTo
 
 1. Bump the dependency to **11.x**:
    ```groovy
-   implementation 'com.github.web3auth:web3auth-android-sdk:11.0.0'
+   implementation 'com.github.web3auth:web3auth-android-sdk:11.0.3'
    ```
 2. Remove any `MFALevel.DEFAULT` usages. Use only `OPTIONAL`, `MANDATORY`, or `NONE`.
 3. Stop hard-coding `/v10` auth or dashboard URLs. Rely on SDK defaults from `authBuildEnv` (`PRODUCTION` / `STAGING` use `/v11`; `TESTING` stays unversioned).
@@ -82,7 +82,7 @@ Then, in your app-level `build.gradle` dependencies section, add the following:
 ```groovy
 dependencies {
     // ...
-    implementation 'com.github.web3auth:web3auth-android-sdk:11.0.0'
+    implementation 'com.github.web3auth:web3auth-android-sdk:11.0.3'
 }
 ```
 
