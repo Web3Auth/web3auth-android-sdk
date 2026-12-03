@@ -1,7 +1,6 @@
 package com.web3auth.core.types
 
 import androidx.annotation.Keep
-import com.google.gson.annotations.SerializedName
 import java.io.Serializable
 
 @Keep
@@ -14,7 +13,6 @@ data class ExtraLoginOptions(
     @Keep private var userIdField: String? = null,
     @Keep private var isUserIdCaseSensitive: Boolean? = null,
     @Keep private var access_token: String? = null,
-    @Keep private var flow_type: EmailFlowType = EmailFlowType.code,
     @Keep private var display: Display? = null,
     @Keep private var prompt: Prompt? = null,
     @Keep private var max_age: String? = null,
@@ -31,13 +29,8 @@ data class ExtraLoginOptions(
     @Keep private var response_type: String? = null,
     @Keep private var nonce: String? = null,
     @Keep private var redirect_uri: String? = null
-) : Serializable
-
-@Keep
-enum class EmailFlowType {
-    @SerializedName("link")
-    link,
-
-    @SerializedName("code")
-    code,
+) : Serializable {
+    /** Email passwordless always uses OTP code; link flow is no longer supported. */
+    @Keep
+    private val flow_type: String = "code"
 }
