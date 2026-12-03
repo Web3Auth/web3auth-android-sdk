@@ -106,10 +106,10 @@ fun getDashboardUrl(buildEnv: BuildEnv?): String {
     return sdkUrl
 }
 
-const val authServiceVersion = "v11"
-/** Auth v11 + ws-embed 6.x use wallet v6 (citadel sessionId + accessToken). */
-const val walletServicesVersion = "v6"
-const val authDashboardVersion = "v11"
+const val authServiceVersion = "v12"
+/** Auth v12 + ws-embed 7.x use wallet v7 (citadel sessionId + accessToken). */
+const val walletServicesVersion = "v7"
+const val authDashboardVersion = "v12"
 const val walletAccountConstant = "wallet/account"
 const val DEFAULT_SESSION_TIME = 30 * 86400
 const val WEBVIEW_URL = "walletUrl"
