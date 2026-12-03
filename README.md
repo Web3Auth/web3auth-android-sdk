@@ -10,16 +10,16 @@ Checkout the official [Web3Auth Documentation](https://web3auth.io/docs) and [SD
 
 ## 🔁 Migrating from v10 → v11
 
-Auth v11 uses **citadel** session tokens (`sessionId`, `accessToken`, `refreshToken`, `idToken`) and Wallet Services **v6**.
+Auth v11+ uses **citadel** session tokens (`sessionId`, `accessToken`, `refreshToken`, `idToken`). As of **11.1.0**, production/staging defaults are Auth/Dashboard **`/v12`** and Wallet Services **`/v7`** (aligned with `@web3auth/auth` 12.x and `@web3auth/ws-embed` 7.x).
 
 ### Steps
 
-1. Bump the dependency to **11.x**:
+1. Bump the dependency to **11.1.0+**:
    ```groovy
-   implementation 'com.github.web3auth:web3auth-android-sdk:11.0.3'
+   implementation 'com.github.web3auth:web3auth-android-sdk:11.1.0'
    ```
 2. Remove any `MFALevel.DEFAULT` usages. Use only `OPTIONAL`, `MANDATORY`, or `NONE`.
-3. Stop hard-coding `/v10` auth or dashboard URLs. Rely on SDK defaults from `authBuildEnv` (`PRODUCTION` / `STAGING` use `/v11`; `TESTING` stays unversioned).
+3. Stop hard-coding auth, dashboard, or wallet URL versions. Rely on SDK defaults from `authBuildEnv` (`PRODUCTION` / `STAGING` use Auth/Dashboard `/v12` and Wallet `/v7`; `TESTING` stays unversioned).
 4. After constructing `Web3Auth`, call `initialize()` so the session rehydrates via citadel (SFA falls back to session-service when citadel authorize fails).
 5. Prefer `getAccessToken()` and `getUserInfoAsync()` when you need token-backed identity data. Use `refreshSession()` to re-authorize; `logout()` clears citadel tokens.
 6. Optional whitelabel consent:
@@ -38,8 +38,8 @@ Auth v11 uses **citadel** session tokens (`sessionId`, `accessToken`, `refreshTo
 | Area | Change |
 | --- | --- |
 | Session | Citadel tokens via `AuthSessionManager` (SFA still falls back to session-service) |
-| Auth / dashboard URLs | `/v11` (do not hard-code `/v10`) |
-| Wallet Services | Host `/v6`; launch passes citadel `sessionId` + `accessToken` |
+| Auth / dashboard URLs | `/v12` (do not hard-code older `/v10` or `/v11`) |
+| Wallet Services | Host `/v7`; launch passes citadel `sessionId` + `accessToken` |
 | MFA | `MFALevel.DEFAULT` removed |
 | Login audit | `/start` `b64Params` include `recordId` and `loginSource` |
 | Whitelabel | Optional `consentRequired`, `tncLink`, `privacyPolicy` |
@@ -82,7 +82,7 @@ Then, in your app-level `build.gradle` dependencies section, add the following:
 ```groovy
 dependencies {
     // ...
-    implementation 'com.github.web3auth:web3auth-android-sdk:11.0.3'
+    implementation 'com.github.web3auth:web3auth-android-sdk:11.1.0'
 }
 ```
 

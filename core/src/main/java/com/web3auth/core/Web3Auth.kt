@@ -146,7 +146,7 @@ class Web3Auth(web3AuthOptions: Web3AuthOptions, context: Context) : WebViewResu
     }
 
     /**
-     * Wallet v6 (Auth v11 / ws-embed 6) rehydrates via citadel using
+     * Wallet v7 (Auth v12 / ws-embed 7) rehydrates via citadel using
      * `sessionId` + `accessToken` from the mobile hash — not a session-service
      * mirror. SFA falls back to the stored session-service session id when
      * citadel tokens are absent.
@@ -170,7 +170,7 @@ class Web3Auth(web3AuthOptions: Web3AuthOptions, context: Context) : WebViewResu
                 val sessionId = triple.first?.takeIf { it.isNotBlank() }
                     ?: StorageManager.getSessionIdFromStorage().takeIf { it.isNotBlank() }
                     ?: throw Exception("Please login first to launch wallet")
-                // Wallet v6 APP_SCOPED requires accessToken for api-wallet Bearer auth.
+                // Wallet v7 APP_SCOPED requires accessToken for api-wallet Bearer auth.
                 // SFA (session-service only) may omit it.
                 val isSfa = SharedPrefsHelper.getBoolean(IS_SFA)
                 if (!isSfa && triple.second.isNullOrBlank()) {
@@ -627,7 +627,7 @@ class Web3Auth(web3AuthOptions: Web3AuthOptions, context: Context) : WebViewResu
                                             manageMfaCompletableFuture.complete(true)
                                     }
 
-                                    // Wallet v6 uses citadel sessionId + accessToken at launch time.
+                                    // Wallet v7 uses citadel sessionId + accessToken at launch time.
                                     completeLoginUi()
                                 }
                             } else {
@@ -1559,7 +1559,7 @@ class Web3Auth(web3AuthOptions: Web3AuthOptions, context: Context) : WebViewResu
             return launchWalletServiceCF
         }
 
-        // Wallet v6 rehydrates via citadel sessionId + accessToken (Auth v11 parity).
+        // Wallet v7 rehydrates via citadel sessionId + accessToken (Auth v12 parity).
         resolveWalletLaunchCreds().whenComplete { creds, credsError ->
             if (credsError != null || creds == null) {
                 AnalyticsManager.trackEvent(

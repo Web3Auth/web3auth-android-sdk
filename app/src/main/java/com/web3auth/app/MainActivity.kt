@@ -225,7 +225,7 @@ class MainActivity : AppCompatActivity(), AdapterView.OnItemClickListener {
             clientId = "BPi5PB_UiIZ-cPz1GtV5i1I2iOSOHuimiXBI0e-Oe_u6X3oVAbCiAZOTEBtTXw4tsluTITPqA8zMsfxIKMjiqNQ",
             web3AuthNetwork = Web3AuthNetwork.SAPPHIRE_MAINNET,
             redirectUrl = "torusapp://org.torusresearch.web3authexample",
-            // Auth v11: auth/dashboard URLs default to /v11 (TESTING stays unversioned).
+            // Auth v12: auth/dashboard URLs default to /v12.
             // citadelServerUrl / storageServerUrl default from Web3AuthUrls per build env.
             //sdkUrl = "https://auth.mocaverse.xyz",
             //walletSdkUrl = "https://lrc-mocaverse.web3auth.io",
